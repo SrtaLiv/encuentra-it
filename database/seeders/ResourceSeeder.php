@@ -67,6 +67,7 @@ class ResourceSeeder extends Seeder
             ['Hugging Face Learn', 'https://huggingface.co/learn', 'course', 'intermediate', 'en', true, ['ai-engineer'], 'Cursos gratuitos de LLMs, agentes y modelos open source.'],
             ['Roadmap Data Analyst', 'https://roadmap.sh/data-analyst', 'roadmap', 'beginner', 'en', true, ['data-analyst'], 'Mapa visual para convertirte en Data Analyst.'],
             ['Roadmap AI y Data Scientist', 'https://roadmap.sh/ai-data-scientist', 'roadmap', 'beginner', 'en', true, ['data-scientist'], 'Mapa visual para ciencia de datos e IA.'],
+            ['AI Engineering from Scratch', 'https://aiengineeringfromscratch.com/', 'course', 'intermediate', 'en', true, ['ai-engineer'], 'Curso gratuito y abierto de 20 fases: construís cada algoritmo desde la matemática antes de usar frameworks. Código en Python, TypeScript, Rust y Julia.'],
             ['Roadmap AI Engineer', 'https://roadmap.sh/ai-engineer', 'roadmap', 'intermediate', 'en', true, ['ai-engineer'], 'Mapa visual para construir productos con IA.'],
 
             // ciberseguridad

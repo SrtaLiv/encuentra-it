@@ -1,6 +1,7 @@
 import { AreaIcon } from '@/components/area-icon';
 import { ChallengeList } from '@/components/challenge-list';
 import { CodingBadge } from '@/components/coding-badge';
+import { FeedbackDialog } from '@/components/feedback/feedback-dialog';
 import { ResourceCard } from '@/components/resource-card';
 import { Roadmap } from '@/components/roadmap';
 import { TableOfContents } from '@/components/table-of-contents';
@@ -8,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import PublicLayout from '@/layouts/public-layout';
 import { type Career, type ChallengeCompletion, type Resource } from '@/types';
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, Briefcase, CheckCircle2, Target } from 'lucide-react';
+import { ArrowLeft, Briefcase, CheckCircle2, PencilLine, Target } from 'lucide-react';
 import { type ReactNode } from 'react';
 
 interface CareerShowProps {
@@ -187,6 +188,19 @@ export default function CareerShow({ career, completedStepIds, completedChalleng
                                     {career.challenges.length} desafíos prácticos
                                 </a>
                             )}
+                            <FeedbackDialog
+                                defaultType="content"
+                                subject={{ type: 'career', id: career.id, label: career.name }}
+                                trigger={
+                                    <button
+                                        type="button"
+                                        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm font-bold"
+                                    >
+                                        <PencilLine className="size-4" />
+                                        Sugerir una edición
+                                    </button>
+                                }
+                            />
                         </div>
                     </header>
 

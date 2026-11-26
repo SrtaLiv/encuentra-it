@@ -95,16 +95,16 @@ class ChallengeGuideSeeder extends Seeder
             ],
             'mobile-developer' => [
                 'Hola mundo en tu celular' => [
-                    ['Node.js instalado (para Expo) o el SDK de Flutter.', 'Un celular Android o iPhone con la app Expo Go, o un emulador.'],
+                    ['Node.js instalado (para Expo) o el SDK de Flutter.', 'Un celular con la app Expo Go (si usás Expo), o un celular conectado por USB con la depuración activada (si usás Flutter; en iPhone necesitás una Mac), o un emulador.'],
                     [
                         'Seguí la guía oficial de instalación de la herramienta que elegiste, paso por paso.',
                         'Creá un proyecto nuevo con el comando que indica la guía.',
-                        'Levantalo y abrilo en tu celular escaneando el QR, o en el emulador.',
+                        'Levantalo: con Expo, escaneá el QR con Expo Go; con Flutter, conectá el celular por USB o usá un emulador.',
                         'Cambiá el texto de la pantalla por tu nombre y mirá cómo se actualiza solo.',
                         'Agregá un botón y una variable de estado que cuente los clics.',
                     ],
                     [
-                        'Si el celular no se conecta, verificá que la computadora y el celular estén en la misma red WiFi.',
+                        'Si usás Expo y el celular no se conecta, verificá que la computadora y el celular estén en la misma red WiFi.',
                         'Para que el número cambie en pantalla, buscá cómo funciona el estado (useState en React Native, setState en Flutter).',
                     ],
                 ],
@@ -148,7 +148,7 @@ class ChallengeGuideSeeder extends Seeder
                     ],
                     [
                         'Si la consulta da error, leé el mensaje: casi siempre dice en qué palabra está el problema.',
-                        'El orden importa: SELECT, FROM, WHERE, GROUP BY, ORDER BY.',
+                        'El orden importa: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.',
                     ],
                 ],
             ],
@@ -223,6 +223,7 @@ class ChallengeGuideSeeder extends Seeder
                     [
                         'Si ping no responde, no siempre significa que el sitio está caído: algunos bloquean ese tipo de tráfico.',
                         'En el traceroute, los asteriscos son saltos que no respondieron, no errores.',
+                        'En algunas distribuciones de Linux traceroute y nslookup no vienen instalados: instalá los paquetes traceroute y dnsutils.',
                     ],
                 ],
                 'Cazá un phishing' => [
@@ -276,7 +277,7 @@ class ChallengeGuideSeeder extends Seeder
                     [
                         'Imaginá una empresa chica concreta: rubro, cantidad de empleados y qué sistemas usa.',
                         'Definí el largo mínimo y si se piden caracteres especiales, justificando cada decisión.',
-                        'Decidí cada cuánto se cambian las contraseñas y por qué.',
+                        'Decidí cuándo hay que cambiar una contraseña (por ejemplo, si hay sospecha de filtración) y justificalo: fijate qué dice NIST sobre los cambios periódicos.',
                         'Sumá el uso de gestor de contraseñas y doble factor.',
                         'Escribilo en una página, en lenguaje que entienda cualquier empleado.',
                     ],
@@ -366,7 +367,7 @@ class ChallengeGuideSeeder extends Seeder
                     [
                         'En Windows abrí "Información del sistema"; en Mac, "Acerca de esta Mac".',
                         'Anotá procesador, RAM, disco y versión del sistema operativo.',
-                        'Averiguá tu dirección IP local con ipconfig (Windows) o ifconfig/ip (Mac y Linux).',
+                        'Averiguá tu dirección IP local con ipconfig (Windows), ifconfig (Mac) o ip a (Linux).',
                         'Armá una ficha prolija con todos los datos.',
                     ],
                     [
@@ -385,7 +386,7 @@ class ChallengeGuideSeeder extends Seeder
                     ],
                     [
                         'Si la máquina va muy lenta, revisá que la virtualización esté activada en la BIOS de tu PC.',
-                        'El comando para crear usuarios en Ubuntu es adduser.',
+                        'Investigá qué comando se usa en Ubuntu para crear usuarios y leé su manual con man.',
                     ],
                 ],
             ],
@@ -402,7 +403,7 @@ class ChallengeGuideSeeder extends Seeder
                     [
                         'Mirá con atención la lista de usuarios: hay uno que la página muestra pero que no debería poder entrar.',
                         'Un buen caso tiene un solo objetivo: no mezcles "usuario vacío" y "contraseña mala" en el mismo.',
-                        'Probá también combinaciones: usuario correcto con contraseña de otro usuario.',
+                        'Probá también combinaciones: usuario válido con contraseña incorrecta, mayúsculas cambiadas o espacios al principio o al final.',
                     ],
                 ],
                 'Reportá bugs' => [
@@ -445,7 +446,7 @@ class ChallengeGuideSeeder extends Seeder
                     ],
                     [
                         'No alcanza con verificar que "no entró": verificá el mensaje de error exacto.',
-                        'Investigá cómo agrupar tests relacionados con describe.',
+                        'Investigá cómo agrupar tests relacionados (describe en Cypress, test.describe en Playwright).',
                     ],
                 ],
             ],
@@ -511,7 +512,7 @@ class ChallengeGuideSeeder extends Seeder
                     ['La Guía Scrum, en scrumguides.org (tiene versión en español).'],
                     [
                         'Leela entera una vez sin tomar notas.',
-                        'En una segunda lectura, anotá los roles, los eventos y los artefactos.',
+                        'En una segunda lectura, anotá las responsabilidades (Product Owner, Scrum Master y Developers), los eventos y los artefactos.',
                         'Armá un mapa o diagrama que los conecte: quién participa en qué evento y qué produce cada uno.',
                         'Escribí 3 dudas que te hayan quedado y buscá la respuesta en la misma guía.',
                     ],
@@ -598,7 +599,7 @@ class ChallengeGuideSeeder extends Seeder
                     ['El sitio de un negocio local.', 'Saber ver el código fuente de una página.'],
                     [
                         'Revisá el título y la meta descripción de 3 páginas: ¿dicen qué ofrece el negocio?',
-                        'Mirá si cada página tiene un único encabezado principal (h1).',
+                        'Mirá si cada página tiene un encabezado principal (h1) claro que diga de qué trata.',
                         'Pasá PageSpeed Insights y anotá los problemas principales.',
                         'Abrilo en el celular y anotá qué cuesta usar.',
                         'Ordená tus hallazgos por impacto y armá la lista de 10 mejoras.',
@@ -654,7 +655,7 @@ class ChallengeGuideSeeder extends Seeder
             ],
             'technical-writer' => [
                 'Explicá algo técnico simple' => [
-                    ['Una cuenta de GitHub (y haberla creado vos alguna vez).'],
+                    ['Un email para crear una cuenta de GitHub de prueba (o tu cuenta, si ya tenés una, para la parte de subir el archivo).'],
                     [
                         'Hacé el proceso vos de cero y anotá cada paso mientras lo hacés.',
                         'Escribí la guía para alguien que nunca lo hizo.',

@@ -4,16 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreQuizResultRequest;
 use App\Models\Career;
+use App\Models\QuizAttempt;
 use App\Models\QuizResult;
 use App\Services\QuizScorer;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class QuizController extends Controller
 {
-    public function show(QuizScorer $scorer): Response
+    private const ATTEMPT_KEY = 'quiz_attempt';
+
+    public function show(Request $request, QuizScorer $scorer): Response
     {
+        $this->currentAttempt($request);
+
         $questions = $scorer->questions()->map(fn ($question) => [
             'id' => $question->id,
             'text' => $question->text,
@@ -35,6 +42,12 @@ class QuizController extends Controller
 
         $request->session()->put('quiz_result', $result->uuid);
 
+        $this->currentAttempt($request)?->update([
+            'answered' => count($request->optionIds()),
+            'quiz_result_id' => $result->id,
+        ]);
+        $request->session()->forget(self::ATTEMPT_KEY);
+
         return to_route('quiz.result', $result);
     }
 
@@ -55,5 +68,37 @@ class QuizController extends Controller
             'uuid' => $result->uuid,
             'careers' => $careers,
         ]);
+    }
+
+    // called by the quiz page after each answer; only ever moves forward
+    public function progress(Request $request, QuizScorer $scorer): HttpResponse
+    {
+        $validated = $request->validate(['answered' => ['required', 'integer', 'min:1', 'max:100']]);
+        $attempt = $this->currentAttempt($request, create: false);
+
+        if ($attempt) {
+            $answered = min($validated['answered'], $scorer->questions()->count());
+            $attempt->update(['answered' => max($attempt->answered, $answered)]);
+        }
+
+        return response()->noContent();
+    }
+
+    // reuses the open attempt of this session so refreshing the page doesn't count as a new start
+    private function currentAttempt(Request $request, bool $create = true): ?QuizAttempt
+    {
+        $attempt = QuizAttempt::query()
+            ->whereKey($request->session()->get(self::ATTEMPT_KEY))
+            ->whereNull('quiz_result_id')
+            ->first();
+
+        if ($attempt || ! $create) {
+            return $attempt;
+        }
+
+        $attempt = QuizAttempt::create(['user_id' => $request->user()?->id]);
+        $request->session()->put(self::ATTEMPT_KEY, $attempt->id);
+
+        return $attempt;
     }
 }

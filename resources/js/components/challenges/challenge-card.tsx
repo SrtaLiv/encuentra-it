@@ -1,29 +1,19 @@
 import { AiModeHint } from '@/components/challenges/ai-mode-hint';
 import { ChallengeGuide } from '@/components/challenges/challenge-guide';
 import { CompletionForm } from '@/components/challenges/completion-form';
+import { Disclosure } from '@/components/challenges/disclosure';
+import { FeedbackDialog } from '@/components/feedback/feedback-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { type Challenge, type ChallengeCompletion, type SharedData } from '@/types';
 import { router, usePage } from '@inertiajs/react';
-import { Bot, CheckCircle2, ExternalLink, Flag, KeyRound, Lock, Undo2 } from 'lucide-react';
+import { Bot, CheckCircle2, ExternalLink, Flag, KeyRound, Lock, PencilLine, Undo2 } from 'lucide-react';
 
 interface ChallengeCardProps {
     challenge: Challenge;
     number: number;
     completion: ChallengeCompletion | null;
-}
-
-function Disclosure({ title, icon: Icon, children }: { title: string; icon: typeof KeyRound; children: React.ReactNode }) {
-    return (
-        <details className="group bg-card mt-3 rounded-xl border-2 text-sm">
-            <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 font-bold">
-                <Icon className="text-brand size-4" />
-                {title}
-            </summary>
-            <div className="border-t-2 px-3 py-3 leading-relaxed whitespace-pre-line">{children}</div>
-        </details>
-    );
 }
 
 // paragraphs wrapped in quotes are material to work on (like an ai answer to audit), so they read as a quote
@@ -100,20 +90,27 @@ export function ChallengeCard({ challenge, number, completion }: ChallengeCardPr
 
                     {done && completion.reflection && (
                         <Disclosure title="Tu explicación" icon={CheckCircle2}>
-                            <span className="font-bold">Qué decidiste:</span> {completion.reflection.decision}
-                            {'\n\n'}
-                            <span className="font-bold">Qué te costó:</span> {completion.reflection.difficulty}
-                            {completion.reflection.next && (
-                                <>
-                                    {'\n\n'}
-                                    <span className="font-bold">Qué harías distinto:</span> {completion.reflection.next}
-                                </>
-                            )}
+                            <dl className="space-y-3">
+                                {(
+                                    [
+                                        ['Qué decidiste y por qué', completion.reflection.decision],
+                                        ['Qué te costó', completion.reflection.difficulty],
+                                        ['Qué harías distinto', completion.reflection.next],
+                                    ] as const
+                                )
+                                    .filter(([, answer]) => answer)
+                                    .map(([question, answer]) => (
+                                        <div key={question}>
+                                            <dt className="text-muted-foreground text-xs font-extrabold">{question}</dt>
+                                            <dd className="mt-0.5 leading-relaxed">{answer}</dd>
+                                        </div>
+                                    ))}
+                            </dl>
                         </Disclosure>
                     )}
 
                     {done && challenge.solution && (
-                        <Disclosure title="Compará con la solución" icon={KeyRound}>
+                        <Disclosure title="Compará con la solución" icon={KeyRound} className="leading-relaxed whitespace-pre-line">
                             {challenge.solution}
                         </Disclosure>
                     )}
@@ -136,6 +133,20 @@ export function ChallengeCard({ challenge, number, completion }: ChallengeCardPr
                     )}
 
                     {auth.user && !done && <CompletionForm challenge={challenge} />}
+
+                    <FeedbackDialog
+                        defaultType="content"
+                        subject={{ type: 'challenge', id: challenge.id, label: `Desafío: ${challenge.title}` }}
+                        trigger={
+                            <button
+                                type="button"
+                                className="text-muted-foreground hover:text-foreground mt-4 flex items-center gap-1.5 text-xs font-bold"
+                            >
+                                <PencilLine className="size-3.5" />
+                                Sugerir una mejora a este desafío
+                            </button>
+                        }
+                    />
                 </div>
             </div>
         </li>

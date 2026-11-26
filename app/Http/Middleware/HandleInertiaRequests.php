@@ -4,8 +4,11 @@ namespace App\Http\Middleware;
 
 use App\Enums\AiMode;
 use App\Enums\CodingLevel;
+use App\Enums\FeedbackStatus;
+use App\Enums\FeedbackType;
 use App\Enums\Level;
 use App\Enums\ResourceType;
+use App\Models\Feedback;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -48,6 +51,10 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            // only admins need the inbox count, everyone else skips the query
+            'adminCounts' => fn () => $request->user()?->is_admin
+                ? ['newFeedback' => Feedback::query()->where('status', FeedbackStatus::New)->count()]
+                : null,
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
@@ -58,6 +65,7 @@ class HandleInertiaRequests extends Middleware
                 'resourceTypes' => ResourceType::options(),
                 'aiModes' => AiMode::options(),
                 'aiModeHints' => AiMode::hints(),
+                'feedbackTypes' => FeedbackType::options(),
             ],
         ]);
     }

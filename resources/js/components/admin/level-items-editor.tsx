@@ -6,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { type AiMode, type ChallengeGuide, type Level, type SharedData } from '@/types';
 import { usePage } from '@inertiajs/react';
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
+import { type ReactNode } from 'react';
 
 export type LevelItemInput = {
     id: number | null;
@@ -34,6 +35,16 @@ const GUIDE_FIELDS: { key: keyof ChallengeGuide; label: string; placeholder: str
     { key: 'hints', label: 'Pistas', placeholder: 'Se muestran de a una cuando la persona se traba (una por línea)' },
 ];
 
+// a visible label that stays when the field has a value (placeholders disappear)
+function FieldLabel({ text, children }: { text: string; children: ReactNode }) {
+    return (
+        <label className="grid gap-1">
+            <span className="text-xs font-bold">{text}</span>
+            {children}
+        </label>
+    );
+}
+
 // one textarea line per item; blank lines are dropped on save
 function GuideEditor({ guide, onChange }: { guide: ChallengeGuide | null; onChange: (guide: ChallengeGuide) => void }) {
     const current: ChallengeGuide = guide ?? { before: [], steps: [], hints: [] };
@@ -51,6 +62,7 @@ function GuideEditor({ guide, onChange }: { guide: ChallengeGuide | null; onChan
                             onChange={(e) => onChange({ ...current, [field.key]: e.target.value.split('\n') })}
                             placeholder={field.placeholder}
                             rows={3}
+                            className="field-sizing-content"
                         />
                     </label>
                 ))}
@@ -152,47 +164,55 @@ export function LevelItemsEditor({ items, onChange, errors, field, itemLabel, wi
                             </Button>
                         </div>
                     </div>
-                    <Textarea
-                        value={item.description}
-                        onChange={(e) => update(index, { description: e.target.value })}
-                        placeholder={withDeliverable ? 'Instrucciones: qué tiene que hacer la persona' : 'Descripción (opcional)'}
-                        aria-label={`Descripción del ${itemLabel}`}
-                        rows={withDeliverable ? 3 : 2}
-                        maxLength={withDeliverable ? 3000 : 2000}
-                        required={withDeliverable}
-                    />
-                    {withDeliverable && (
-                        <Input
-                            value={item.deliverable ?? ''}
-                            onChange={(e) => update(index, { deliverable: e.target.value })}
-                            placeholder="Entregable: cómo sabe que terminó (ej: link al video publicado)"
-                            aria-label="Entregable"
-                            maxLength={500}
-                            required
+                    <FieldLabel text={withDeliverable ? 'Instrucciones' : 'Descripción (opcional)'}>
+                        <Textarea
+                            value={item.description}
+                            onChange={(e) => update(index, { description: e.target.value })}
+                            placeholder={withDeliverable ? 'Qué tiene que hacer la persona' : 'Qué se aprende en este paso'}
+                            rows={withDeliverable ? 3 : 2}
+                            maxLength={withDeliverable ? 3000 : 2000}
+                            required={withDeliverable}
+                            className="field-sizing-content"
                         />
+                    </FieldLabel>
+                    {withDeliverable && (
+                        <FieldLabel text="Entregable">
+                            <Input
+                                value={item.deliverable ?? ''}
+                                onChange={(e) => update(index, { deliverable: e.target.value })}
+                                placeholder="Cómo sabe que terminó (ej: link al video publicado)"
+                                maxLength={500}
+                                required
+                            />
+                        </FieldLabel>
                     )}
                     {withDeliverable && (
                         <div className="grid gap-3 sm:grid-cols-[14rem_1fr]">
-                            <Select value={item.ai_mode ?? 'tutor'} onValueChange={(value) => update(index, { ai_mode: value as AiMode })}>
-                                <SelectTrigger aria-label="Uso de IA">
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {(Object.entries(enums.aiModes) as [AiMode, string][]).map(([value, label]) => (
-                                        <SelectItem key={value} value={value}>
-                                            {label}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                            <Textarea
-                                value={item.solution ?? ''}
-                                onChange={(e) => update(index, { solution: e.target.value })}
-                                placeholder="Solución (opcional): se muestra solo después de completar el desafío"
-                                aria-label="Solución"
-                                rows={2}
-                                maxLength={3000}
-                            />
+                            <div className="grid content-start gap-1">
+                                <span className="text-xs font-bold">Uso de IA</span>
+                                <Select value={item.ai_mode ?? 'tutor'} onValueChange={(value) => update(index, { ai_mode: value as AiMode })}>
+                                    <SelectTrigger aria-label="Uso de IA">
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {(Object.entries(enums.aiModes) as [AiMode, string][]).map(([value, label]) => (
+                                            <SelectItem key={value} value={value}>
+                                                {label}
+                                            </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            <FieldLabel text="Solución (opcional)">
+                                <Textarea
+                                    value={item.solution ?? ''}
+                                    onChange={(e) => update(index, { solution: e.target.value })}
+                                    placeholder="Se muestra solo después de completar el desafío"
+                                    rows={2}
+                                    maxLength={3000}
+                                    className="field-sizing-content"
+                                />
+                            </FieldLabel>
                         </div>
                     )}
                     {withDeliverable && <GuideEditor guide={item.guide ?? null} onChange={(guide) => update(index, { guide })} />}

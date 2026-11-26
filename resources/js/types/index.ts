@@ -27,6 +27,7 @@ export interface Enums {
     resourceTypes: Record<ResourceType, string>;
     aiModes: Record<AiMode, string>;
     aiModeHints: Record<AiMode, string>;
+    feedbackTypes: Record<FeedbackType, string>;
 }
 
 export interface SharedData {
@@ -34,6 +35,7 @@ export interface SharedData {
     quote: { message: string; author: string };
     auth: Auth;
     flash: { success: string | null; error: string | null };
+    adminCounts: { newFeedback: number } | null;
     enums: Enums;
     [key: string]: unknown;
 }
@@ -53,6 +55,8 @@ export interface User {
 export type CodingLevel = 'none' | 'basic' | 'core';
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 export type AiMode = 'none' | 'tutor' | 'allowed';
+export type FeedbackType = 'general' | 'bug' | 'content';
+export type FeedbackStatus = 'new' | 'reviewing' | 'resolved';
 export type ResourceType = 'course' | 'guide' | 'roadmap' | 'repository' | 'challenge' | 'community' | 'job_board';
 
 export interface Area {

@@ -2,6 +2,7 @@ import InputError from '@/components/input-error';
 import { ProgressBar } from '@/components/progress-bar';
 import { Button } from '@/components/ui/button';
 import PublicLayout from '@/layouts/public-layout';
+import { trackQuizProgress } from '@/lib/track-quiz-progress';
 import { cn } from '@/lib/utils';
 import { Head, router } from '@inertiajs/react';
 import { ArrowLeft, LoaderCircle } from 'lucide-react';
@@ -54,6 +55,7 @@ export default function QuizShow({ questions }: { questions: Question[] }) {
 
         const next = { ...answers, [question.id]: optionId };
         setAnswers(next);
+        trackQuizProgress(Object.keys(next).length);
 
         if (isLast) {
             submit(next);

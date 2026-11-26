@@ -1,12 +1,15 @@
+import { FeedbackDialog } from '@/components/feedback/feedback-dialog';
 import { FilterChip } from '@/components/filter-chip';
 import { Pagination } from '@/components/pagination';
 import { RandomButton } from '@/components/random-button';
 import { ResourceCard } from '@/components/resource-card';
 import { SearchInput } from '@/components/search-input';
+import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import PublicLayout from '@/layouts/public-layout';
 import { type Career, type Level, type Paginated, type Resource, type ResourceType, type SharedData } from '@/types';
 import { Head, Link, router, usePage } from '@inertiajs/react';
+import { Plus } from 'lucide-react';
 
 interface Filters {
     type?: ResourceType;
@@ -47,6 +50,16 @@ export default function ResourcesIndex({ resources, careers, filters }: Resource
                         <div className="mt-4 flex flex-wrap gap-2">
                             <RandomButton type="recurso">Recurso al azar</RandomButton>
                             <RandomButton type="desafio">Desafío al azar</RandomButton>
+                            <FeedbackDialog
+                                defaultType="content"
+                                subject={{ type: 'resources', label: 'Un recurso nuevo' }}
+                                trigger={
+                                    <Button variant="ghost" size="sm">
+                                        <Plus />
+                                        Sugerir un recurso
+                                    </Button>
+                                }
+                            />
                         </div>
                     </div>
                     <SearchInput url={url} params={{ ...filters, q: undefined }} initial={filters.q} placeholder="Buscar recurso…" />

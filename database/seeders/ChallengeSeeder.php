@@ -310,7 +310,7 @@ class ChallengeSeeder extends Seeder
             ],
             'backend-developer' => [
                 'Para guardar contraseñas de forma segura, encriptalas con MD5. Un endpoint que crea un recurso tiene que responder 200 OK. Y si usás un ORM, la inyección SQL es imposible en cualquier caso.',
-                "1. Las contraseñas no se encriptan: se hashean con un algoritmo lento y con salt como bcrypt o Argon2. MD5 está roto.\n2. Al crear un recurso lo correcto es 201 Created.\n3. Un ORM protege si usás sus consultas parametrizadas, pero las consultas crudas con datos concatenados siguen siendo vulnerables.\nFuentes: OWASP Password Storage Cheat Sheet, MDN (códigos HTTP).",
+                "1. Las contraseñas no se encriptan: se hashean con un algoritmo lento y con salt como bcrypt o Argon2. MD5 está roto.\n2. Al crear un recurso, la respuesta indicada es 201 Created; 200 OK es para respuestas exitosas en general.\n3. Un ORM protege si usás sus consultas parametrizadas, pero las consultas crudas con datos concatenados siguen siendo vulnerables.\nFuentes: OWASP Password Storage Cheat Sheet, MDN (códigos HTTP), RFC 9110.",
             ],
             'mobile-developer' => [
                 'Las apps hechas con React Native son páginas web dentro de un WebView. Para publicar en Google Play solo tenés que subir el código fuente del proyecto. Y Flutter usa JavaScript como lenguaje.',
@@ -318,7 +318,7 @@ class ChallengeSeeder extends Seeder
             ],
             'data-analyst' => [
                 'La mediana siempre da igual que el promedio. En SQL, WHERE se usa para filtrar los resultados después de un GROUP BY. Y si dos variables tienen una correlación de 0,9, eso prueba que una causa la otra.',
-                "1. Mediana y promedio solo coinciden en distribuciones simétricas; con valores extremos se separan.\n2. Para filtrar después de agrupar se usa HAVING. WHERE filtra filas antes de agrupar.\n3. Correlación no implica causalidad: puede haber una tercera variable o pura coincidencia.\nFuentes: documentación de SQL, cualquier libro de estadística introductoria.",
+                "1. Mediana y promedio coinciden en distribuciones simétricas, pero no siempre: con valores extremos o distribuciones asimétricas se separan.\n2. Para filtrar después de agrupar se usa HAVING. WHERE filtra filas antes de agrupar.\n3. Correlación no implica causalidad: puede haber una tercera variable o pura coincidencia.\nFuentes: documentación de SQL, cualquier libro de estadística introductoria.",
             ],
             'data-scientist' => [
                 'Si tu modelo tiene 99% de accuracy en los datos de entrenamiento, ya está listo para producción. Para evaluarlo conviene usar los mismos datos con los que lo entrenaste. Y en un dataset donde el 95% de los casos son negativos, accuracy es la mejor métrica.',
@@ -334,7 +334,7 @@ class ChallengeSeeder extends Seeder
             ],
             'pentester' => [
                 'Escanear con Nmap cualquier IP pública es legal porque la información es pública. La inyección SQL solo afecta a bases de datos MySQL. Y usar HTTPS protege a una web contra XSS.',
-                "1. Escanear o atacar sistemas sin autorización escrita puede ser ilegal. Siempre hace falta permiso y un alcance definido.\n2. La inyección SQL afecta a cualquier motor SQL (PostgreSQL, SQL Server, Oracle, SQLite...).\n3. HTTPS cifra el tráfico, pero no impide XSS: eso se resuelve validando y escapando los datos.\nFuentes: OWASP Top 10, PortSwigger Web Security Academy.",
+                "1. Escanear o atacar sistemas sin autorización escrita puede ser ilegal. Siempre hace falta permiso y un alcance definido.\n2. La inyección SQL afecta a cualquier motor SQL (PostgreSQL, SQL Server, Oracle, SQLite...).\n3. HTTPS cifra el tráfico, pero no impide XSS: eso se resuelve validando y escapando los datos.\nFuentes: OWASP Top 10, PortSwigger Web Security Academy, Nmap Network Scanning (nmap.org, capítulo «Legal Issues»).",
             ],
             'analista-grc' => [
                 'ISO 27001 es una ley obligatoria para todas las empresas. El riesgo se calcula sumando la cantidad de activos y de empleados. Y una vez que aprobás la auditoría de certificación, el certificado vale para siempre.',
@@ -342,15 +342,15 @@ class ChallengeSeeder extends Seeder
             ],
             'devops-engineer' => [
                 'Un contenedor de Docker incluye su propio kernel completo, igual que una máquina virtual. CI significa desplegar automáticamente a producción. Y en un Dockerfile, cada instrucción RUN se vuelve a ejecutar cada vez que arranca el contenedor.',
-                "1. Los contenedores comparten el kernel del sistema anfitrión; las máquinas virtuales tienen el suyo.\n2. CI (integración continua) es integrar y probar el código automáticamente. Desplegar es CD.\n3. RUN se ejecuta al construir la imagen. Lo que corre al arrancar el contenedor es CMD o ENTRYPOINT.\nFuente: documentación oficial de Docker.",
+                "1. Los contenedores comparten el kernel del sistema anfitrión; las máquinas virtuales tienen el suyo.\n2. CI (integración continua) es integrar y probar el código automáticamente. CD (entrega o despliegue continuo) es la parte que lleva el código hasta producción.\n3. RUN se ejecuta al construir la imagen. Lo que corre al arrancar el contenedor es CMD o ENTRYPOINT.\nFuente: documentación oficial de Docker.",
             ],
             'cloud-engineer' => [
-                'En la capa gratuita de AWS nunca te pueden cobrar, uses lo que uses. Una región y una zona de disponibilidad son lo mismo. Y darles permisos de administrador a todos los usuarios es la práctica recomendada para evitar bloqueos.',
-                "1. La capa gratuita tiene límites; si los superás o usás servicios que no están incluidos, te cobran. Por eso se configuran alertas de presupuesto.\n2. Una región contiene varias zonas de disponibilidad, que son centros de datos separados.\n3. Lo recomendado es el principio de mínimo privilegio.\nFuente: documentación de AWS (Free Tier, Regions and AZs, IAM best practices).",
+                'Si cerrás la consola de AWS, los recursos que creaste se apagan solos y dejan de cobrarse. Una región y una zona de disponibilidad son lo mismo. Y darles permisos de administrador a todos los usuarios es la práctica recomendada para evitar bloqueos.',
+                "1. Los recursos siguen funcionando aunque cierres la consola y pueden generar costos hasta que los detengas o los elimines. Por eso se configuran alertas de presupuesto y se borra lo que no se usa.\n2. Una región contiene varias zonas de disponibilidad, y cada una está formada por uno o más centros de datos separados.\n3. Lo recomendado es el principio de mínimo privilegio.\nFuente: documentación de AWS (Billing and Cost Management, Regions and AZs, IAM best practices).",
             ],
             'soporte-it-sysadmin' => [
                 'La dirección 192.168.1.10 es una IP pública. El comando ping sirve para saber qué puertos tiene abiertos un servidor. Y en Linux, chmod 777 es la forma recomendada de arreglar problemas de permisos.',
-                "1. 192.168.x.x es un rango privado (RFC 1918), no es accesible desde internet.\n2. ping usa ICMP para saber si un equipo responde. Para ver puertos se usan herramientas como nmap o ss.\n3. 777 le da a cualquiera permiso total, incluido escribir y ejecutar. Es inseguro: hay que dar solo los permisos necesarios.\nFuentes: RFC 1918, páginas de manual de chmod y ping.",
+                "1. 192.168.x.x es un rango privado (RFC 1918): no se enruta en internet y solo funciona dentro de redes locales.\n2. ping usa ICMP para saber si un equipo responde. Para ver puertos se usan herramientas como nmap o ss.\n3. 777 le da a cualquiera permiso total, incluido escribir y ejecutar. Es inseguro: hay que dar solo los permisos necesarios.\nFuentes: RFC 1918, páginas de manual de chmod y ping.",
             ],
             'qa-manual' => [
                 'Si todos los casos de prueba pasan, el software no tiene bugs. Las pruebas de regresión se hacen una sola vez, al principio del proyecto. Y un bug de severidad alta siempre tiene prioridad alta.',
@@ -362,7 +362,7 @@ class ChallengeSeeder extends Seeder
             ],
             'ux-ui-designer' => [
                 'Si a vos te resulta fácil de usar, a los usuarios también. Para hacer una prueba de usabilidad necesitás al menos 100 personas. Y el texto gris claro sobre fondo blanco es ideal porque se ve más limpio.',
-                "1. Vos no sos el usuario: tu contexto y tu conocimiento son distintos. Por eso se investiga y se prueba con personas reales.\n2. Con unas 5 personas se detecta la mayoría de los problemas de usabilidad (Nielsen Norman Group).\n3. El gris claro sobre blanco suele no tener contraste suficiente. WCAG pide al menos 4.5:1 para texto normal.\nFuentes: Nielsen Norman Group, WCAG 2.1.",
+                "1. Vos no sos el usuario: tu contexto y tu conocimiento son distintos. Por eso se investiga y se prueba con personas reales.\n2. Con unas 5 personas se detecta la mayoría de los problemas de usabilidad (Nielsen Norman Group).\n3. El gris claro sobre blanco suele no tener contraste suficiente. WCAG pide al menos 4.5:1 para texto normal (nivel AA).\nFuentes: Nielsen Norman Group, WCAG 2.1.",
             ],
             'product-manager' => [
                 'El Product Manager decide solo qué se construye, sin necesidad de hablar con usuarios. La métrica más importante de cualquier producto es la cantidad de descargas. Y un roadmap es una promesa de fechas exactas que no se puede cambiar.',
@@ -385,15 +385,15 @@ class ChallengeSeeder extends Seeder
                 "1. Repetir la palabra clave de forma artificial (keyword stuffing) va contra las políticas de Google y puede perjudicar.\n2. Google no usa la meta keywords para posicionar.\n3. El sitemap ayuda a descubrir páginas, pero no garantiza que se indexen.\nFuente: Google Search Central.",
             ],
             'marketing-digital' => [
-                'El CTR se calcula dividiendo las ventas por las visitas. Cuanto más amplio es el público de una campaña, mejores resultados da. Y en un test A/B conviene cambiar varias cosas a la vez para ir más rápido.',
-                "1. El CTR es clics dividido impresiones. Ventas sobre visitas es la tasa de conversión.\n2. Un público más amplio no garantiza resultados: importa que sea relevante para la oferta.\n3. En un test A/B se cambia una sola variable; si cambiás varias, no sabés cuál produjo el efecto.\nFuentes: Google Skillshop, HubSpot Academy.",
+                'El CTR se calcula dividiendo las ventas por las visitas. El ROAS mide cuántas personas vieron tu anuncio. Y en un test A/B conviene cambiar varias cosas a la vez para ir más rápido.',
+                "1. El CTR es clics dividido impresiones. Ventas sobre visitas es la tasa de conversión.\n2. El ROAS es el ingreso que generó la campaña dividido lo que invertiste en publicidad. Cuántas personas vieron el anuncio es el alcance.\n3. En un test A/B se cambia una sola variable; si cambiás varias, no sabés cuál produjo el efecto.\nFuentes: Google Skillshop, HubSpot Academy.",
             ],
             'technical-writer' => [
-                'Una buena documentación usa la mayor cantidad posible de términos técnicos para sonar profesional. El README es opcional en los proyectos open source. Y conviene escribir en voz pasiva porque es más clara.',
-                "1. La buena documentación usa el lenguaje más simple posible para su audiencia y explica los términos necesarios.\n2. El README es la puerta de entrada al proyecto: qué es, cómo instalarlo y cómo usarlo.\n3. La voz activa suele ser más clara y directa que la pasiva.\nFuente: curso de Technical Writing de Google.",
+                'Una buena documentación usa la mayor cantidad posible de términos técnicos para sonar profesional. Un README alcanza con el nombre del proyecto: no hace falta explicar cómo instalarlo ni cómo usarlo. Y conviene escribir en voz pasiva porque es más clara.',
+                "1. La buena documentación usa el lenguaje más simple posible para su audiencia y explica los términos necesarios.\n2. El README es la puerta de entrada al proyecto: tiene que explicar qué es, cómo instalarlo y cómo usarlo.\n3. La voz activa suele ser más clara y directa que la pasiva.\nFuentes: curso de Technical Writing de Google, GitHub Docs (About READMEs).",
             ],
             'creador-de-contenido' => [
-                'Da igual a qué hora publiques: el algoritmo le muestra todo a todos tus seguidores. Comprar seguidores es una buena forma de empezar porque mejora el alcance. Y la retención de un video no importa, lo único que cuenta son los likes.',
+                'El algoritmo le muestra todo lo que publicás a todos tus seguidores. Comprar seguidores es una buena forma de empezar porque mejora el alcance. Y la retención de un video no importa, lo único que cuenta son los likes.',
                 "1. Los algoritmos no muestran todo a todos: priorizan según interés e interacción.\n2. Los seguidores comprados no interactúan, bajan la tasa de interacción y van contra las reglas de las plataformas.\n3. La retención (cuánto tiempo miran) es una de las señales más importantes para que un video se recomiende.\nFuentes: YouTube Creators, TikTok Creator Portal.",
             ],
         ];

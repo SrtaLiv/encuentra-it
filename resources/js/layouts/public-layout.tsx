@@ -1,10 +1,11 @@
 import AppLogo from '@/components/app-logo';
+import { FeedbackDialog } from '@/components/feedback/feedback-dialog';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { Menu } from 'lucide-react';
+import { Menu, MessageSquareText } from 'lucide-react';
 import { type ReactNode } from 'react';
 
 const navItems = [
@@ -96,6 +97,17 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             <footer className="border-t">
                 <div className="text-muted-foreground mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm sm:flex-row sm:justify-between">
                     <p>Encuentra IT · Hecho por y para la comunidad.</p>
+                    <FeedbackDialog
+                        trigger={
+                            <button
+                                type="button"
+                                className="text-link inline-flex items-center gap-1.5 text-left font-bold underline underline-offset-2"
+                            >
+                                <MessageSquareText className="size-4" />
+                                ¿Ideas o errores? Contanos
+                            </button>
+                        }
+                    />
                     <p>Todos los recursos pertenecen a sus autores.</p>
                 </div>
             </footer>

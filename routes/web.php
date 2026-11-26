@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\CareerController;
 use App\Http\Controllers\ChallengeProgressController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\RandomController;
@@ -15,6 +16,7 @@ Route::get('/', HomeController::class)->name('home');
 
 Route::get('test', [QuizController::class, 'show'])->name('quiz.show');
 Route::post('test', [QuizController::class, 'store'])->middleware('throttle:20,1')->name('quiz.store');
+Route::post('test/progreso', [QuizController::class, 'progress'])->middleware('throttle:60,1')->name('quiz.progress');
 Route::get('test/resultado/{result}', [QuizController::class, 'result'])->name('quiz.result');
 
 Route::get('carreras', [CareerController::class, 'index'])->name('careers.index');
@@ -24,6 +26,8 @@ Route::get('recursos', [ResourceController::class, 'index'])->name('resources.in
 
 Route::get('azar', RandomController::class)->name('random');
 
+Route::post('feedback', [FeedbackController::class, 'store'])->middleware('throttle:5,1')->name('feedback.store');
+
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
     Route::post('pasos/{step}/toggle', StepProgressController::class)->name('steps.toggle');
@@ -32,7 +36,11 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::redirect('/', '/admin/careers')->name('home');
+    Route::redirect('/', '/admin/metrics')->name('home');
+    Route::get('metrics', Admin\MetricsController::class)->name('metrics');
+    Route::get('feedback', [Admin\FeedbackController::class, 'index'])->name('feedback.index');
+    Route::patch('feedback/{feedback}', [Admin\FeedbackController::class, 'update'])->name('feedback.update');
+    Route::delete('feedback/{feedback}', [Admin\FeedbackController::class, 'destroy'])->name('feedback.destroy');
     Route::resource('areas', Admin\AreaController::class)->except('show');
     Route::resource('careers', Admin\CareerController::class)->except('show');
     Route::resource('resources', Admin\ResourceController::class)->except('show');

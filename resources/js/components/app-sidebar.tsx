@@ -1,9 +1,10 @@
+import { FeedbackDialog } from '@/components/feedback/feedback-dialog';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, Compass, FileQuestion, GraduationCap, Layers, LayoutGrid, Library } from 'lucide-react';
+import { BookOpen, ChartColumn, Compass, FileQuestion, GraduationCap, Inbox, Layers, LayoutGrid, Library, MessageSquareText } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -14,6 +15,7 @@ const mainNavItems: NavItem[] = [
 ];
 
 const adminNavItems: NavItem[] = [
+    { title: 'Métricas', url: '/admin/metrics', icon: ChartColumn },
     { title: 'Áreas', url: '/admin/areas', icon: Layers },
     { title: 'Carreras', url: '/admin/careers', icon: GraduationCap },
     { title: 'Recursos', url: '/admin/resources', icon: Library },
@@ -21,7 +23,7 @@ const adminNavItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
-    const { auth } = usePage<SharedData>().props;
+    const { auth, adminCounts } = usePage<SharedData>().props;
 
     return (
         <Sidebar collapsible="icon" variant="inset">
@@ -39,10 +41,34 @@ export function AppSidebar() {
 
             <SidebarContent>
                 <NavMain title="Plataforma" items={mainNavItems} />
-                {auth.user?.is_admin && <NavMain title="Admin" items={adminNavItems} />}
+                {auth.user?.is_admin && (
+                    <NavMain
+                        title="Admin"
+                        items={[
+                            ...adminNavItems,
+                            {
+                                title: adminCounts?.newFeedback ? `Feedback (${adminCounts.newFeedback})` : 'Feedback',
+                                url: '/admin/feedback',
+                                icon: Inbox,
+                            },
+                        ]}
+                    />
+                )}
             </SidebarContent>
 
             <SidebarFooter>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <FeedbackDialog
+                            trigger={
+                                <SidebarMenuButton>
+                                    <MessageSquareText />
+                                    <span>Enviar feedback</span>
+                                </SidebarMenuButton>
+                            }
+                        />
+                    </SidebarMenuItem>
+                </SidebarMenu>
                 <NavUser />
             </SidebarFooter>
         </Sidebar>
