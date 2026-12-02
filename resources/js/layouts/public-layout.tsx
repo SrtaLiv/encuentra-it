@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
 import { Menu, MessageSquareText } from 'lucide-react';
-import { type ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 
 const navItems = [
     { title: 'Test vocacional', url: '/test' },
@@ -15,13 +15,19 @@ const navItems = [
     { title: 'Al azar', url: '/azar' },
 ];
 
-function NavLinks({ className }: { className?: string }) {
+interface NavigationLinksProps {
+    className?: string;
+    onNavigate?: () => void;
+}
+
+function NavLinks({ className, onNavigate }: NavigationLinksProps) {
     const { url } = usePage();
 
     return navItems.map((item) => (
         <Link
             key={item.url}
             href={item.url}
+            onClick={onNavigate}
             className={cn(
                 'text-muted-foreground hover:text-foreground text-sm font-bold transition-colors',
                 url.startsWith(item.url) && 'text-foreground',
@@ -33,13 +39,15 @@ function NavLinks({ className }: { className?: string }) {
     ));
 }
 
-function AuthLinks() {
+function AuthLinks({ onNavigate }: Pick<NavigationLinksProps, 'onNavigate'>) {
     const { auth } = usePage<SharedData>().props;
 
     if (auth.user) {
         return (
             <Button asChild size="sm">
-                <Link href={route('dashboard')}>Mi panel</Link>
+                <Link href={route('dashboard')} onClick={onNavigate}>
+                    Mi panel
+                </Link>
             </Button>
         );
     }
@@ -47,16 +55,23 @@ function AuthLinks() {
     return (
         <>
             <Button asChild variant="ghost" size="sm">
-                <Link href={route('login')}>Ingresar</Link>
+                <Link href={route('login')} onClick={onNavigate}>
+                    Ingresar
+                </Link>
             </Button>
             <Button asChild size="sm">
-                <Link href={route('register')}>Crear cuenta</Link>
+                <Link href={route('register')} onClick={onNavigate}>
+                    Crear cuenta
+                </Link>
             </Button>
         </>
     );
 }
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const closeMobileMenu = () => setIsMobileMenuOpen(false);
+
     return (
         <div className="bg-background flex min-h-svh flex-col">
             <header className="bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
@@ -73,7 +88,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                         <AuthLinks />
                     </div>
 
-                    <Sheet>
+                    <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
                         <SheetTrigger asChild>
                             <Button variant="ghost" size="icon" className="ml-auto md:hidden" aria-label="Abrir menú">
                                 <Menu className="size-5" />
@@ -82,10 +97,10 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                         <SheetContent side="right" className="flex w-64 flex-col gap-6 p-6">
                             <SheetTitle className="sr-only">Menú</SheetTitle>
                             <nav className="flex flex-col gap-4 pt-6">
-                                <NavLinks className="text-base" />
+                                <NavLinks className="text-base" onNavigate={closeMobileMenu} />
                             </nav>
                             <div className="flex flex-col gap-2">
-                                <AuthLinks />
+                                <AuthLinks onNavigate={closeMobileMenu} />
                             </div>
                         </SheetContent>
                     </Sheet>
