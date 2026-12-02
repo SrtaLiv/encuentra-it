@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Niche;
 use App\Http\Requests\StoreQuizResultRequest;
 use App\Models\Career;
 use App\Models\QuizAttempt;
@@ -64,9 +65,14 @@ class QuizController extends Controller
             ->sortByDesc('score')
             ->values();
 
+        $niche = $result->niche === Niche::General ? null : $result->niche;
+
         return Inertia::render('quiz/result', [
             'uuid' => $result->uuid,
+            'mode' => $result->mode,
             'careers' => $careers,
+            'niche' => $niche?->label(),
+            'explanation' => $result->explanation,
         ]);
     }
 

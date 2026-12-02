@@ -6,6 +6,7 @@ use App\Http\Controllers\ChallengeProgressController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProQuizController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\RandomController;
 use App\Http\Controllers\ResourceController;
@@ -18,6 +19,13 @@ Route::get('test', [QuizController::class, 'show'])->name('quiz.show');
 Route::post('test', [QuizController::class, 'store'])->middleware('throttle:20,1')->name('quiz.store');
 Route::post('test/progreso', [QuizController::class, 'progress'])->middleware('throttle:60,1')->name('quiz.progress');
 Route::get('test/resultado/{result}', [QuizController::class, 'result'])->name('quiz.result');
+
+Route::get('test/pro', [ProQuizController::class, 'intro'])->name('quiz.pro.intro');
+Route::middleware('auth')->prefix('test/pro')->name('quiz.pro.')->group(function () {
+    Route::post('/', [ProQuizController::class, 'start'])->middleware('throttle:5,1')->name('start');
+    Route::get('{proQuiz}', [ProQuizController::class, 'show'])->name('show');
+    Route::post('{proQuiz}', [ProQuizController::class, 'answer'])->middleware('throttle:20,1')->name('answer');
+});
 
 Route::get('carreras', [CareerController::class, 'index'])->name('careers.index');
 Route::get('carreras/{career}', [CareerController::class, 'show'])->name('careers.show');
