@@ -15,7 +15,7 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                 <div className="flex flex-col gap-8">
                     <div className="flex flex-col items-center gap-4">
                         <Link href={route('home')} className="flex flex-col items-center gap-2 font-bold">
-                            <div className="bg-primary text-primary-foreground mb-1 flex size-12 items-center justify-center rounded-2xl shadow-[0_4px_0_var(--primary-shadow)]">
+                            <div className="bg-primary text-primary-foreground mb-1 flex size-12 items-center justify-center rounded-2xl">
                                 <AppLogoIcon className="size-7 fill-current" />
                             </div>
                             <span className="sr-only">{title}</span>

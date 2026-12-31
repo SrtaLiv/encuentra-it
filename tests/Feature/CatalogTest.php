@@ -3,9 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\Career;
+use App\Models\Resource;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -31,6 +33,31 @@ class CatalogTest extends TestCase
             ->has('career.steps')
             ->has('career.resources')
         );
+    }
+
+    public function test_seeding_again_adds_what_is_missing_and_keeps_admin_edits()
+    {
+        $career = Career::where('slug', 'qa-manual')->first();
+        $career->update(['summary' => 'Editado', 'job_titles' => ['Mi puesto']]);
+        $edited = Resource::where('url', 'https://torre.ai/')->first();
+        $edited->update(['title' => 'Editado', 'is_published' => false]);
+        $edited->careers()->sync([$career->id]);
+        Resource::where('url', 'https://www.startupsargentina.com/')->delete();
+
+        $tables = ['areas', 'careers', 'roadmap_steps', 'challenges', 'quiz_questions', 'quiz_options', 'career_resource'];
+        $before = array_map(fn (string $table) => DB::table($table)->count(), $tables);
+        $missing = Career::count();
+
+        $this->seed(DatabaseSeeder::class);
+
+        $after = array_map(fn (string $table) => DB::table($table)->count(), $tables);
+        $before[6] += $missing;
+        $this->assertSame($before, $after);
+        $this->assertSame('Editado', $career->refresh()->summary);
+        $this->assertSame(['Mi puesto'], $career->job_titles);
+        $this->assertSame('Editado', $edited->refresh()->title);
+        $this->assertSame(1, $edited->careers()->count());
+        $this->assertDatabaseHas('resources', ['url' => 'https://www.startupsargentina.com/', 'type' => 'job_board']);
     }
 
     public function test_careers_can_be_filtered_by_coding_level()

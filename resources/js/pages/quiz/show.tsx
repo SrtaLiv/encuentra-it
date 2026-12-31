@@ -91,7 +91,7 @@ export default function QuizShow({ questions }: { questions: Question[] }) {
                             onClick={() => choose(option.id)}
                             className={cn(
                                 'bg-card hover:bg-accent card-raised p-4 text-left font-bold transition-colors disabled:opacity-60',
-                                answers[question.id] === option.id && 'border-sky bg-sky/10 text-link',
+                                answers[question.id] === option.id && 'border-primary bg-primary/10 text-brand',
                             )}
                         >
                             {option.text}

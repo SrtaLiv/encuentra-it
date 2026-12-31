@@ -11,7 +11,7 @@ import HeadingSmall from '@/components/heading-small';
 
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
-export default function DeleteUser() {
+export default function DeleteUser({ hasPassword }: { hasPassword: boolean }) {
     const passwordInput = useRef<HTMLInputElement>(null);
     const { data, setData, delete: destroy, processing, reset, errors, clearErrors } = useForm({ password: '' });
 
@@ -47,28 +47,30 @@ export default function DeleteUser() {
                     <DialogContent>
                         <DialogTitle>¿Seguro que querés eliminar tu cuenta?</DialogTitle>
                         <DialogDescription>
-                            Si eliminás tu cuenta se borran para siempre tu resultado del test, tu progreso y tus desafíos completados. Ingresá tu
-                            contraseña para confirmar.
+                            Si eliminás tu cuenta se borran para siempre tu resultado del test, tu progreso y tus desafíos completados.
+                            {hasPassword && ' Ingresá tu contraseña para confirmar.'}
                         </DialogDescription>
                         <form className="space-y-6" onSubmit={deleteUser}>
-                            <div className="grid gap-2">
-                                <Label htmlFor="password" className="sr-only">
-                                    Contraseña
-                                </Label>
+                            {hasPassword && (
+                                <div className="grid gap-2">
+                                    <Label htmlFor="password" className="sr-only">
+                                        Contraseña
+                                    </Label>
 
-                                <Input
-                                    id="password"
-                                    type="password"
-                                    name="password"
-                                    ref={passwordInput}
-                                    value={data.password}
-                                    onChange={(e) => setData('password', e.target.value)}
-                                    placeholder="Contraseña"
-                                    autoComplete="current-password"
-                                />
+                                    <Input
+                                        id="password"
+                                        type="password"
+                                        name="password"
+                                        ref={passwordInput}
+                                        value={data.password}
+                                        onChange={(e) => setData('password', e.target.value)}
+                                        placeholder="Contraseña"
+                                        autoComplete="current-password"
+                                    />
 
-                                <InputError message={errors.password} />
-                            </div>
+                                    <InputError message={errors.password} />
+                                </div>
+                            )}
 
                             <DialogFooter>
                                 <DialogClose asChild>

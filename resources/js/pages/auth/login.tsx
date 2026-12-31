@@ -2,6 +2,7 @@ import { Head, useForm } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
 import { FormEventHandler } from 'react';
 
+import GoogleButton from '@/components/google-button';
 import InputError from '@/components/input-error';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
@@ -36,7 +37,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
     };
 
     return (
-        <AuthLayout title="Ingresá a tu cuenta" description="Usá tu email y contraseña para ingresar">
+        <AuthLayout title="Ingresá a tu cuenta" description="Usá tu email o tu cuenta de Google">
             <Head title="Ingresar" />
 
             <form className="flex flex-col gap-6" onSubmit={submit}>
@@ -89,6 +90,8 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         Ingresar
                     </Button>
                 </div>
+
+                <GoogleButton tabIndex={5} />
 
                 <div className="text-muted-foreground text-center text-sm">
                     ¿No tenés cuenta?{' '}

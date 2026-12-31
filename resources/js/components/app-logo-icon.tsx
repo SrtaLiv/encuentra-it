@@ -1,10 +1,14 @@
 import { SVGAttributes } from 'react';
 
+// isotype: a single-storey "a" with the accent leaning forward
 export default function AppLogoIcon(props: SVGAttributes<SVGElement>) {
     return (
         <svg {...props} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
-            <path d="M16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88z" />
+            <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+                <circle cx="10.5" cy="15.5" r="5" />
+                <path d="M17.5 10.5v10" />
+                <path d="M11.5 6.5 16 2.5" />
+            </g>
         </svg>
     );
 }

@@ -1,4 +1,5 @@
 import { AreaIcon } from '@/components/area-icon';
+import { HeroPath } from '@/components/hero-path';
 import { Button } from '@/components/ui/button';
 import PublicLayout from '@/layouts/public-layout';
 import { type Area } from '@/types';
@@ -19,11 +20,13 @@ const steps = [
 export default function Welcome({ areas, stats }: WelcomeProps) {
     return (
         <PublicLayout>
-            <Head title="Encontrá tu camino en IT" />
+            <Head title="Tu primer paso en tecnología" />
 
-            <section className="mx-auto max-w-6xl px-4 pt-16 pb-20 md:pt-24">
-                <div className="max-w-3xl">
-                    <h1 className="text-4xl font-bold tracking-tight text-balance md:text-6xl">¿No sabés por dónde empezar en IT? Empezá acá.</h1>
+            <section className="mx-auto grid max-w-6xl items-center gap-16 px-4 pt-16 pb-24 md:pt-24 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+                <div>
+                    <h1 className="text-4xl font-bold tracking-tight text-balance md:text-6xl">
+                        ¿No sabés por dónde empezar en tecnología? <span className="marker">Arrancá acá.</span>
+                    </h1>
                     <p className="text-muted-foreground mt-6 max-w-2xl text-lg text-pretty">
                         Hay {stats.careers} carreras en tecnología y muchas no requieren programar. Descubrí cuál va con vos, entendé qué hace cada
                         profesional y seguí una ruta clara con {stats.resources} recursos gratuitos y desafíos.
@@ -39,7 +42,9 @@ export default function Welcome({ areas, stats }: WelcomeProps) {
                             <Link href={route('careers.index')}>Explorar carreras</Link>
                         </Button>
                     </div>
+                    <p className="text-muted-foreground mt-5 text-sm">No hace falta tener todo claro para arrancar.</p>
                 </div>
+                <HeroPath />
             </section>
 
             <section className="bg-card border-y-2">
@@ -94,7 +99,7 @@ export default function Welcome({ areas, stats }: WelcomeProps) {
                             escribir código.
                         </p>
                     </div>
-                    <Button asChild size="lg" variant="secondary" className="h-auto min-h-12 w-full py-3 text-center whitespace-normal md:w-auto">
+                    <Button asChild size="lg" className="h-auto min-h-12 w-full py-3 text-center whitespace-normal md:w-auto">
                         <Link href={route('careers.index', { coding: 'none' })}>Ver carreras sin programación</Link>
                     </Button>
                 </div>

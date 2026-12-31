@@ -65,4 +65,9 @@ class Career extends Model
     {
         return $this->belongsToMany(Resource::class);
     }
+
+    public function jobPostings(): BelongsToMany
+    {
+        return $this->belongsToMany(JobPosting::class);
+    }
 }

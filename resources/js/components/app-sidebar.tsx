@@ -4,7 +4,20 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, ChartColumn, Compass, FileQuestion, GraduationCap, Inbox, Layers, LayoutGrid, Library, MessageSquareText } from 'lucide-react';
+import {
+    BookOpen,
+    Briefcase,
+    ChartColumn,
+    Compass,
+    FileQuestion,
+    FileText,
+    GraduationCap,
+    Inbox,
+    Layers,
+    LayoutGrid,
+    Library,
+    MessageSquareText,
+} from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -12,6 +25,8 @@ const mainNavItems: NavItem[] = [
     { title: 'Test vocacional', url: '/test', icon: Compass },
     { title: 'Carreras', url: '/carreras', icon: GraduationCap },
     { title: 'Recursos', url: '/recursos', icon: BookOpen },
+    { title: 'Empleos', url: '/empleos', icon: Briefcase },
+    { title: 'Mi CV', url: '/cv', icon: FileText },
 ];
 
 const adminNavItems: NavItem[] = [

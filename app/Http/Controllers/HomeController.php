@@ -21,7 +21,7 @@ class HomeController extends Controller
             'areas' => $areas,
             'stats' => [
                 'careers' => Career::query()->published()->count(),
-                'resources' => Resource::query()->published()->count(),
+                'resources' => Resource::query()->published()->exceptJobBoards()->count(),
             ],
         ]);
     }

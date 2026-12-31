@@ -1,11 +1,15 @@
 <?php
 
 use App\Http\Controllers\Admin;
+use App\Http\Controllers\CareerComparisonController;
 use App\Http\Controllers\CareerController;
 use App\Http\Controllers\ChallengeProgressController;
+// use App\Http\Controllers\CvAiController; // deshabilitado: generación por api reemplazada por prompt para claude
+use App\Http\Controllers\CvController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\JobController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\RandomController;
 use App\Http\Controllers\ResourceController;
@@ -22,6 +26,10 @@ Route::get('test/resultado/{result}', [QuizController::class, 'result'])->name('
 Route::get('carreras', [CareerController::class, 'index'])->name('careers.index');
 Route::get('carreras/{career}', [CareerController::class, 'show'])->name('careers.show');
 
+Route::get('comparar', CareerComparisonController::class)->name('careers.compare');
+
+Route::get('empleos/{tab?}', [JobController::class, 'index'])->whereIn('tab', ['empresas', 'plataformas'])->name('jobs.index');
+
 Route::get('recursos', [ResourceController::class, 'index'])->name('resources.index');
 
 Route::get('azar', RandomController::class)->name('random');
@@ -33,6 +41,12 @@ Route::middleware(['auth'])->group(function () {
     Route::post('pasos/{step}/toggle', StepProgressController::class)->name('steps.toggle');
     Route::post('desafios/{challenge}/completar', [ChallengeProgressController::class, 'store'])->name('challenges.complete');
     Route::delete('desafios/{challenge}/completar', [ChallengeProgressController::class, 'destroy'])->name('challenges.undo');
+
+    Route::get('cv', [CvController::class, 'edit'])->name('cv.edit');
+    Route::put('cv', [CvController::class, 'update'])->name('cv.update');
+    // generación por api deshabilitada: el cv ahora arma un prompt para pegar en claude (sin costo de api).
+    // Route::post('cv/ia/mejorar', [CvAiController::class, 'improve'])->middleware('throttle:20,1')->name('cv.ai.improve');
+    // Route::post('cv/ia/borrador', [CvAiController::class, 'draft'])->middleware('throttle:10,1')->name('cv.ai.draft');
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {

@@ -36,6 +36,12 @@ class Resource extends Model
         $query->where('is_published', true);
     }
 
+    // job boards are listed with the postings, not with the learning resources
+    public function scopeExceptJobBoards(Builder $query): void
+    {
+        $query->where('type', '!=', ResourceType::JobBoard);
+    }
+
     public function careers(): BelongsToMany
     {
         return $this->belongsToMany(Career::class);

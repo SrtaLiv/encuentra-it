@@ -20,6 +20,7 @@ class ProfileController extends Controller
     {
         return Inertia::render('settings/profile', [
             'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
+            'hasPassword' => $request->user()->password !== null,
             'status' => $request->session()->get('status'),
         ]);
     }
@@ -46,7 +47,8 @@ class ProfileController extends Controller
     public function destroy(Request $request): RedirectResponse
     {
         $request->validate([
-            'password' => ['required', 'current_password'],
+            // google accounts start without a password
+            'password' => $request->user()->password ? ['required', 'current_password'] : ['nullable'],
         ]);
 
         $user = $request->user();

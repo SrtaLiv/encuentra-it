@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import PublicLayout from '@/layouts/public-layout';
 import { type CareerSummary, type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
-import { Check, Copy, RotateCcw } from 'lucide-react';
+import { Check, Columns3, Copy, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 
 type ScoredCareer = CareerSummary & { score: number };
@@ -46,6 +46,14 @@ export default function QuizResult({ careers }: { uuid: string; careers: ScoredC
                 )}
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                    {top.length > 1 && (
+                        <Button asChild>
+                            <Link href={route('careers.compare', { carreras: top.map((career) => career.slug).join(',') })}>
+                                <Columns3 />
+                                Comparar estas carreras
+                            </Link>
+                        </Button>
+                    )}
                     <Button variant="outline" onClick={copyLink}>
                         {copied ? <Check /> : <Copy />}
                         {copied ? 'Link copiado' : 'Copiar link del resultado'}

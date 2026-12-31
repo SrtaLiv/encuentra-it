@@ -6,6 +6,7 @@ use App\Models\Area;
 use App\Models\Career;
 use Illuminate\Database\Seeder;
 
+// only adds what is missing, so edits made in the admin survive a re-run
 class CatalogSeeder extends Seeder
 {
     public function run(): void
@@ -14,13 +15,13 @@ class CatalogSeeder extends Seeder
             $careers = $area['careers'];
             unset($area['careers']);
 
-            $areaModel = Area::updateOrCreate(['slug' => $area['slug']], [...$area, 'position' => $position]);
+            $areaModel = Area::firstOrCreate(['slug' => $area['slug']], [...$area, 'position' => $position]);
 
             foreach ($careers as $career) {
                 $steps = $career['steps'];
                 unset($career['steps']);
 
-                $careerModel = Career::updateOrCreate(['slug' => $career['slug']], [...$career, 'area_id' => $areaModel->id]);
+                $careerModel = Career::firstOrCreate(['slug' => $career['slug']], [...$career, 'area_id' => $areaModel->id]);
 
                 if ($careerModel->steps()->exists()) {
                     continue;

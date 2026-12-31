@@ -49,6 +49,7 @@ class CareerController extends Controller
             'steps',
             'challenges',
             'resources' => fn ($query) => $query->published()->orderBy('type')->orderBy('title'),
+            'jobPostings' => fn ($query) => $query->juniorFirst()->limit(6),
         ]);
 
         $completedStepIds = $request->user()

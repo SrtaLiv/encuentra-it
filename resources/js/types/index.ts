@@ -123,6 +123,18 @@ export interface Resource {
     careers_count?: number;
 }
 
+export interface JobPosting {
+    id: number;
+    source_label: string;
+    title: string;
+    company: string | null;
+    url: string;
+    location: string | null;
+    is_remote: boolean;
+    is_junior: boolean;
+    published_at: string;
+}
+
 export interface Career {
     id: number;
     area_id: number;
@@ -140,6 +152,8 @@ export interface Career {
     steps?: RoadmapStep[];
     challenges?: Challenge[];
     resources?: Resource[];
+    job_postings?: JobPosting[];
+    job_postings_count?: number;
     challenges_count?: number;
 }
 
@@ -153,4 +167,43 @@ export interface Paginated<T> {
     last_page: number;
     total: number;
     links: { url: string | null; label: string; active: boolean }[];
+}
+
+export interface CvContact {
+    name: string;
+    email: string;
+    phone: string;
+    location: string;
+    linkedin: string;
+    github: string;
+}
+
+export interface CvProject {
+    title: string;
+    description: string;
+    url: string;
+    tech: string;
+}
+
+export interface CvExperience {
+    role: string;
+    org: string;
+    period: string;
+    description: string;
+}
+
+export interface CvEducation {
+    title: string;
+    org: string;
+    period: string;
+}
+
+export interface CvData {
+    contact: CvContact;
+    objetivo: string;
+    resumen: string;
+    skills: string[];
+    proyectos: CvProject[];
+    experiencia: CvExperience[];
+    formacion: CvEducation[];
 }

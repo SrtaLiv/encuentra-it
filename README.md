@@ -1,4 +1,4 @@
-# Encuentra IT
+# Arrancá
 
 Plataforma para que la comunidad encuentre su camino en tecnología: test vocacional, fichas de carreras (con y sin programación), rutas de aprendizaje paso a paso, recursos gratuitos, desafíos y bolsas de empleo.
 
@@ -22,6 +22,13 @@ php artisan key:generate
 php artisan migrate --seed
 composer dev   # levanta servidor, queue, logs y vite
 ```
+
+Para probar el ingreso con Google:
+
+1. En Google Cloud Console creá un cliente OAuth de tipo "Aplicación web".
+2. Agregá `http://localhost:8000/auth/google/callback` como URI de redireccionamiento autorizado.
+3. En `.env` completá `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`, y poné `APP_URL=http://localhost:8000`.
+4. Entrá por `http://localhost:8000`, no por `127.0.0.1`: la sesión no se comparte entre los dos.
 
 Para dar acceso de admin, registrate en la web y después corré:
 

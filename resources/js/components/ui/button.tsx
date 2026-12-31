@@ -4,20 +4,19 @@ import * as React from 'react';
 
 import { cn } from '@/lib/utils';
 
+const raised = 'border-2 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none';
+
 const buttonVariants = cva(
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-[15px] font-extrabold uppercase tracking-[0.8px] ring-offset-background transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-[15px] font-extrabold ring-offset-background transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
     {
         variants: {
             variant: {
-                default:
-                    'bg-primary text-primary-foreground shadow-[0_4px_0_var(--primary-shadow)] hover:brightness-105 active:translate-y-1 active:shadow-none',
-                destructive:
-                    'bg-destructive text-destructive-foreground shadow-[0_4px_0_color-mix(in_srgb,var(--destructive),black_25%)] active:translate-y-1 active:shadow-none',
-                outline:
-                    'border-2 border-border bg-card text-foreground shadow-[0_4px_0_var(--border)] hover:bg-accent active:translate-y-1 active:shadow-none',
-                secondary: 'bg-sky text-sky-foreground shadow-[0_4px_0_var(--sky-shadow)] hover:brightness-105 active:translate-y-1 active:shadow-none',
+                default: `${raised} border-primary bg-highlight text-highlight-foreground shadow-[3px_3px_0_var(--primary)] hover:brightness-95`,
+                destructive: `${raised} border-destructive bg-destructive text-destructive-foreground shadow-[3px_3px_0_color-mix(in_srgb,var(--destructive),black_30%)]`,
+                outline: `${raised} border-border bg-card text-foreground shadow-[3px_3px_0_var(--border)] hover:bg-accent`,
+                secondary: `${raised} border-primary bg-primary text-primary-foreground shadow-[3px_3px_0_var(--highlight)] hover:brightness-110`,
                 ghost: 'hover:bg-accent hover:text-accent-foreground',
-                link: 'text-link normal-case tracking-normal underline underline-offset-4',
+                link: 'text-link underline underline-offset-4',
             },
             size: {
                 default: 'h-11 px-5 py-2',

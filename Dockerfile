@@ -2,7 +2,7 @@ FROM node:22-alpine AS frontend
 
 WORKDIR /app
 
-ARG VITE_APP_NAME="Encuentra IT"
+ARG VITE_APP_NAME="Arrancá"
 ENV VITE_APP_NAME=${VITE_APP_NAME}
 
 COPY package.json package-lock.json ./

@@ -16,7 +16,7 @@ class ResourceController extends Controller
     public function index(Request $request): Response
     {
         $filters = $request->validate([
-            'type' => ['nullable', Rule::enum(ResourceType::class)],
+            'type' => ['nullable', Rule::enum(ResourceType::class)->except(ResourceType::JobBoard)],
             'level' => ['nullable', Rule::enum(Level::class)],
             'language' => ['nullable', Rule::in(['es', 'en'])],
             'career' => ['nullable', 'string', 'max:100'],
@@ -26,6 +26,7 @@ class ResourceController extends Controller
 
         $resources = Resource::query()
             ->published()
+            ->exceptJobBoards()
             ->with('careers:id,name,slug')
             ->when($filters['type'] ?? null, fn ($query, $type) => $query->where('type', $type))
             ->when($filters['level'] ?? null, fn ($query, $level) => $query->where('level', $level))

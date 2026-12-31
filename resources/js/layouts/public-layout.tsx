@@ -5,14 +5,21 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/s
 import { cn } from '@/lib/utils';
 import { type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { Menu, MessageSquareText } from 'lucide-react';
+import { Github, Instagram, Linkedin, Menu, MessageSquareText } from 'lucide-react';
 import { type ReactNode } from 'react';
 
 const navItems = [
     { title: 'Test vocacional', url: '/test' },
     { title: 'Carreras', url: '/carreras' },
     { title: 'Recursos', url: '/recursos' },
+    { title: 'Empleos', url: '/empleos' },
     { title: 'Al azar', url: '/azar' },
+];
+
+const socialLinks = [
+    { title: 'Instagram de Olivia Todesco', url: 'https://www.instagram.com/oliviatodesco/', icon: Instagram },
+    { title: 'LinkedIn de Olivia Todesco', url: 'https://www.linkedin.com/in/anaoliviatodesco/', icon: Linkedin },
+    { title: 'Código en GitHub', url: 'https://github.com/SrtaLiv/encuentra-it', icon: Github },
 ];
 
 function NavLinks({ className }: { className?: string }) {
@@ -65,17 +72,17 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                         <AppLogo />
                     </Link>
 
-                    <nav className="hidden items-center gap-6 md:flex">
+                    <nav className="hidden items-center gap-6 lg:flex">
                         <NavLinks />
                     </nav>
 
-                    <div className="ml-auto hidden items-center gap-2 md:flex">
+                    <div className="ml-auto hidden items-center gap-2 lg:flex">
                         <AuthLinks />
                     </div>
 
                     <Sheet>
                         <SheetTrigger asChild>
-                            <Button variant="ghost" size="icon" className="ml-auto md:hidden" aria-label="Abrir menú">
+                            <Button variant="ghost" size="icon" className="ml-auto lg:hidden" aria-label="Abrir menú">
                                 <Menu className="size-5" />
                             </Button>
                         </SheetTrigger>
@@ -96,7 +103,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
 
             <footer className="border-t">
                 <div className="text-muted-foreground mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm sm:flex-row sm:justify-between">
-                    <p>Encuentra IT · Hecho por y para la comunidad.</p>
+                    <p>Arrancá · Hecho por y para la comunidad.</p>
                     <FeedbackDialog
                         trigger={
                             <button
@@ -109,6 +116,21 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                         }
                     />
                     <p>Todos los recursos pertenecen a sus autores.</p>
+                </div>
+                <div className="text-muted-foreground mx-auto flex max-w-6xl items-center gap-4 px-4 pb-8">
+                    {socialLinks.map(({ title, url, icon: Icon }) => (
+                        <a
+                            key={url}
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={title}
+                            title={title}
+                            className="hover:text-foreground transition-colors"
+                        >
+                            <Icon className="size-5" />
+                        </a>
+                    ))}
                 </div>
             </footer>
         </div>

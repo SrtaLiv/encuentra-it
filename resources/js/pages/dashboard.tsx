@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem, type Career, type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
-import { ArrowRight, CheckCircle2, Compass, ExternalLink } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Compass, ExternalLink, FileText } from 'lucide-react';
 
 interface DashboardProps {
     latestResult: { uuid: string; created_at: string } | null;
@@ -103,9 +103,17 @@ export default function Dashboard({ latestResult, topCareers, progress, portfoli
                 </section>
 
                 <section>
-                    <h2 className="mb-1 text-lg font-extrabold">Tu portfolio de desafíos</h2>
+                    <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+                        <h2 className="text-lg font-extrabold">Tu portfolio de desafíos</h2>
+                        <Button asChild variant="outline" size="sm">
+                            <Link href={route('cv.edit')}>
+                                <FileText />
+                                Armar mi CV
+                            </Link>
+                        </Button>
+                    </div>
                     <p className="text-muted-foreground mb-4 text-sm">
-                        Todo lo que hiciste. Usalo para mostrar tu experiencia práctica en entrevistas.
+                        Todo lo que hiciste. Usalo para mostrar tu experiencia práctica en entrevistas, o convertilo en tu CV.
                     </p>
                     {portfolio.length === 0 ? (
                         <p className="text-muted-foreground">

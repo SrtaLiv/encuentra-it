@@ -2,6 +2,7 @@ import { Head, useForm } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
 import { FormEventHandler } from 'react';
 
+import GoogleButton from '@/components/google-button';
 import InputError from '@/components/input-error';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
@@ -106,6 +107,8 @@ export default function Register() {
                         Crear cuenta
                     </Button>
                 </div>
+
+                <GoogleButton tabIndex={6} />
 
                 <div className="text-muted-foreground text-center text-sm">
                     ¿Ya tenés cuenta?{' '}

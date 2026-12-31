@@ -32,6 +32,8 @@ export default function ResourcesIndex({ resources, careers, filters }: Resource
     const { enums } = usePage<SharedData>().props;
     const url = route('resources.index');
     const withFilter = (changes: Filters) => route('resources.index', { ...filters, ...changes, page: undefined });
+    // job boards have their own page
+    const resourceTypes = (Object.entries(enums.resourceTypes) as [ResourceType, string][]).filter(([value]) => value !== 'job_board');
     const isFree = filters.free === true || filters.free === '1';
 
     const visit = (changes: Filters) => router.get(withFilter(changes), {}, { preserveState: true, preserveScroll: true });
@@ -69,7 +71,7 @@ export default function ResourcesIndex({ resources, careers, filters }: Resource
                     <FilterChip href={withFilter({ type: undefined })} active={!filters.type}>
                         Todos
                     </FilterChip>
-                    {(Object.entries(enums.resourceTypes) as [ResourceType, string][]).map(([value, label]) => (
+                    {resourceTypes.map(([value, label]) => (
                         <FilterChip key={value} href={withFilter({ type: value })} active={filters.type === value}>
                             {label}
                         </FilterChip>

@@ -7,14 +7,14 @@ import { useState } from 'react';
 
 const styles: Record<AiMode, { icon: typeof Brain; className: string }> = {
     none: { icon: Brain, className: 'bg-amber-50 border-amber-200 text-amber-900 dark:bg-amber-950/40 dark:border-amber-900 dark:text-amber-200' },
-    tutor: { icon: GraduationCap, className: 'bg-sky/10 border-sky/30 text-foreground' },
+    tutor: { icon: GraduationCap, className: 'bg-highlight/25 border-highlight text-foreground' },
     allowed: { icon: Sparkles, className: 'bg-primary/15 border-primary/40 text-foreground' },
 };
 
 function tutorPrompt(challenge: Challenge) {
     return [
         'Estoy aprendiendo y quiero resolver este desafío por mi cuenta.',
-        'No me des la solución ni código completo. Haceme preguntas y dame una sola pista a la vez, solo cuando te la pida.',
+        'No me des la solución completa. Haceme preguntas y dame una sola pista a la vez, solo cuando te la pida.',
         'Si me equivoco, no me corrijas directo: preguntame por qué elegí eso.',
         '',
         `Desafío: ${challenge.title}`,

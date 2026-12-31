@@ -42,6 +42,7 @@ class RandomController extends Controller
                 ->withCount('challenges'),
             'recurso' => Resource::query()
                 ->published()
+                ->exceptJobBoards()
                 ->with(['careers' => fn ($query) => $query->published()->select('careers.id', 'name', 'slug')]),
             'desafio' => Challenge::query()
                 ->whereRelation('career', 'is_published', true)

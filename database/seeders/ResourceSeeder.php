@@ -6,6 +6,7 @@ use App\Models\Career;
 use App\Models\Resource;
 use Illuminate\Database\Seeder;
 
+// only adds what is missing, so edits made in the admin survive a re-run
 class ResourceSeeder extends Seeder
 {
     public function run(): void
@@ -13,7 +14,7 @@ class ResourceSeeder extends Seeder
         $careerIds = Career::query()->pluck('id', 'slug');
 
         foreach ($this->resources() as [$title, $url, $type, $level, $language, $isFree, $careers, $description]) {
-            $resource = Resource::updateOrCreate(['url' => $url], [
+            $resource = Resource::firstOrCreate(['url' => $url], [
                 'title' => $title,
                 'type' => $type,
                 'level' => $level,
@@ -21,6 +22,10 @@ class ResourceSeeder extends Seeder
                 'is_free' => $isFree,
                 'description' => $description,
             ]);
+
+            if (! $resource->wasRecentlyCreated) {
+                continue;
+            }
 
             $ids = $careers === ['*'] ? $careerIds->values() : $careerIds->only($careers)->values();
             $resource->careers()->sync($ids);
@@ -156,6 +161,7 @@ class ResourceSeeder extends Seeder
             // empleo
             ['Get on Board', 'https://www.getonbrd.com/', 'job_board', 'beginner', 'es', true, ['*'], 'Empleos tech en Latinoamérica, muchos remotos y con sueldo publicado.'],
             ['LinkedIn Empleos', 'https://www.linkedin.com/jobs/', 'job_board', 'beginner', 'es', true, ['*'], 'La red profesional más usada para buscar trabajo.'],
+            ['Startups Argentina', 'https://www.startupsargentina.com/', 'job_board', 'beginner', 'es', true, ['*'], 'Directorio de startups que contratan desde Argentina, con sus vacantes abiertas.'],
             ['Torre', 'https://torre.ai/', 'job_board', 'beginner', 'es', true, ['*'], 'Plataforma de empleo remoto con foco en Latinoamérica.'],
             ['Workana', 'https://www.workana.com/', 'job_board', 'beginner', 'es', true, ['frontend-developer', 'backend-developer', 'ux-ui-designer', 'especialista-seo', 'marketing-digital', 'technical-writer', 'creador-de-contenido'], 'Proyectos freelance en español para sumar experiencia.'],
             ['Remote OK', 'https://remoteok.com/', 'job_board', 'intermediate', 'en', true, ['*'], 'Empleos 100% remotos de todo el mundo.'],

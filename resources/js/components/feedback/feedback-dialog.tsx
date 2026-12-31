@@ -75,7 +75,7 @@ export function FeedbackDialog({ trigger, defaultType = 'general', subject }: Fe
                     <div className="flex flex-col items-center gap-3 py-6 text-center">
                         <CheckCircle2 className="text-brand size-12" />
                         <DialogTitle className="text-xl font-extrabold">¡Gracias por escribir!</DialogTitle>
-                        <DialogDescription>Leemos todo lo que llega. Así es como Encuentra IT mejora para toda la comunidad.</DialogDescription>
+                        <DialogDescription>Leemos todo lo que llega. Así es como Arrancá mejora para toda la comunidad.</DialogDescription>
                         <Button onClick={() => changeOpen(false)} className="mt-2">
                             Cerrar
                         </Button>
@@ -96,7 +96,7 @@ export function FeedbackDialog({ trigger, defaultType = 'general', subject }: Fe
                                     key={value}
                                     className={cn(
                                         'has-[:focus-visible]:ring-ring flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-sm transition-colors has-[:focus-visible]:ring-2',
-                                        data.type === value ? 'border-sky bg-sky/10' : 'hover:bg-accent',
+                                        data.type === value ? 'border-primary bg-primary/10' : 'hover:bg-accent',
                                     )}
                                 >
                                     <input
@@ -105,7 +105,7 @@ export function FeedbackDialog({ trigger, defaultType = 'general', subject }: Fe
                                         value={value}
                                         checked={data.type === value}
                                         onChange={() => setData('type', value)}
-                                        className="accent-sky size-4"
+                                        className="accent-primary size-4"
                                     />
                                     {label}
                                 </label>

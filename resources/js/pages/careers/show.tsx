@@ -2,18 +2,35 @@ import { AreaIcon } from '@/components/area-icon';
 import { ChallengeList } from '@/components/challenge-list';
 import { CodingBadge } from '@/components/coding-badge';
 import { FeedbackDialog } from '@/components/feedback/feedback-dialog';
+import { JobPostingList } from '@/components/job-posting-list';
 import { ResourceCard } from '@/components/resource-card';
 import { Roadmap } from '@/components/roadmap';
 import { TableOfContents } from '@/components/table-of-contents';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import PublicLayout from '@/layouts/public-layout';
 import { type Career, type ChallengeCompletion, type Resource } from '@/types';
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, Briefcase, CheckCircle2, PencilLine, Target } from 'lucide-react';
-import { type ReactNode } from 'react';
+import { ArrowLeft, Briefcase, CheckCircle2, Columns3, PencilLine, Target } from 'lucide-react';
+import { useEffect, type ReactNode } from 'react';
+
+// inertia resets scroll to the top on each visit and ignores the url hash, so jump to the target section ourselves
+function useScrollToHash() {
+    useEffect(() => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        if (!id) {
+            return;
+        }
+
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView();
+        }
+    }, []);
+}
 
 interface CareerShowProps {
-    career: Required<Pick<Career, 'area' | 'steps' | 'challenges' | 'resources'>> & Career;
+    career: Required<Pick<Career, 'area' | 'steps' | 'challenges' | 'resources' | 'job_postings'>> & Career;
     completedStepIds: number[];
     completedChallenges: Record<number, ChallengeCompletion>;
 }
@@ -45,8 +62,9 @@ function ResourceGrid({ resources }: { resources: Resource[] }) {
 }
 
 export default function CareerShow({ career, completedStepIds, completedChallenges }: CareerShowProps) {
+    useScrollToHash();
+
     const practicePlatforms = career.resources.filter((resource) => resource.type === 'challenge');
-    const jobBoards = career.resources.filter((resource) => resource.type === 'job_board');
     const learning = career.resources.filter((resource) => resource.type !== 'challenge' && resource.type !== 'job_board');
 
     const sections: SectionData[] = [
@@ -128,10 +146,10 @@ export default function CareerShow({ career, completedStepIds, completedChalleng
                             <>
                                 <p className="mt-4 flex items-center gap-2 text-sm font-bold">
                                     <Briefcase className="text-brand size-4" />
-                                    Buscá estos puestos en las bolsas de empleo:
+                                    Buscá estos puestos:
                                 </p>
                                 <div className="mt-2 flex flex-wrap gap-2">
-                                    {career.job_titles.map((title) => (
+                                    {career.job_titles.slice(0, 6).map((title) => (
                                         <Badge key={title} variant="outline" className="text-sm">
                                             {title}
                                         </Badge>
@@ -140,11 +158,21 @@ export default function CareerShow({ career, completedStepIds, completedChalleng
                             </>
                         )}
                     </div>
-                    {jobBoards.length > 0 && (
-                        <div className="mt-4">
-                            <ResourceGrid resources={jobBoards} />
+                    {career.job_postings.length > 0 && (
+                        <div className="mt-6">
+                            <h3 className="font-extrabold">Avisos publicados estos días</h3>
+                            <p className="text-muted-foreground mt-1 mb-3 text-sm">
+                                Primero los junior y trainee. Ocultamos los que piden nivel senior.
+                            </p>
+                            <JobPostingList postings={career.job_postings} />
                         </div>
                     )}
+                    <Button asChild variant="outline" className="mt-6">
+                        <Link href={route('jobs.index', { carrera: career.slug })}>
+                            <Briefcase />
+                            Buscar empleos de esta carrera
+                        </Link>
+                    </Button>
                 </>
             ),
         },
@@ -188,6 +216,13 @@ export default function CareerShow({ career, completedStepIds, completedChalleng
                                     {career.challenges.length} desafíos prácticos
                                 </a>
                             )}
+                            <Link
+                                href={route('careers.compare', { carreras: career.slug })}
+                                className="text-brand inline-flex items-center gap-1.5 text-sm font-bold hover:underline"
+                            >
+                                <Columns3 className="size-4" />
+                                Comparar con otra
+                            </Link>
                             <FeedbackDialog
                                 defaultType="content"
                                 subject={{ type: 'career', id: career.id, label: career.name }}

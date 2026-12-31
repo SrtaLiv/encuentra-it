@@ -7,17 +7,17 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-    --font-sans: 'Nunito', ui-rounded, ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque', 'Manrope', ui-sans-serif, system-ui, sans-serif;
 
     --default-transition-duration: 300ms;
     --default-transition-timing-function: ease;
 
     --color-brand: var(--brand);
     --color-data: var(--data);
-    --color-primary-shadow: var(--primary-shadow);
     --color-link: var(--link);
-    --color-sky: var(--sky);
-    --color-sky-foreground: var(--sky-foreground);
+    --color-highlight: var(--highlight);
+    --color-highlight-foreground: var(--highlight-foreground);
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -87,90 +87,86 @@
 
 :root {
     /* page canvas is warm off-white, content sits on white cards */
-    --background: #fafaf7;
-    --foreground: #3c3c3c;
+    --background: #faf9f6;
+    --foreground: #202522;
     --card: #ffffff;
-    --card-foreground: #3c3c3c;
+    --card-foreground: #202522;
     --popover: #ffffff;
-    --popover-foreground: #3c3c3c;
-    /* lime is for fills only; --brand is the readable green for text and icons */
-    --primary: #a5ed6e;
-    --primary-foreground: #111111;
-    --primary-shadow: #7cc243;
-    --brand: #427a10;
-    /* single-series chart marks, validated for 3:1 against the card surface */
-    --data: #427a10;
-    --sky: #1cb0f6;
-    --sky-foreground: #111111;
-    --sky-shadow: #1899d6;
+    --popover-foreground: #202522;
+    /* deep green carries actions and text; --highlight (lime) is for fills only, never text */
+    --primary: #245c48;
+    --primary-foreground: #ffffff;
+    --brand: #245c48;
+    --data: #245c48;
+    --highlight: #d9f36a;
+    --highlight-foreground: #202522;
     --link: #0a6fa3;
     --secondary: #f2f1ec;
-    --secondary-foreground: #3c3c3c;
+    --secondary-foreground: #202522;
     --muted: #e5e5e5;
     --muted-foreground: #6b6b6b;
     --accent: #f2f1ec;
-    --accent-foreground: #3c3c3c;
+    --accent-foreground: #202522;
     --destructive: #d93636;
     --destructive-foreground: #ffffff;
     --border: #e7e5e0;
     --input: #e7e5e0;
-    --ring: #1cb0f6;
-    --chart-1: #a5ed6e;
-    --chart-2: #1cb0f6;
-    --chart-3: #ffc800;
-    --chart-4: #ce82ff;
-    --chart-5: #ff9600;
+    --ring: #245c48;
+    --chart-1: #245c48;
+    --chart-2: #4f8f74;
+    --chart-3: #8fa63a;
+    --chart-4: #6b6f6a;
+    --chart-5: #b8b5ab;
     --radius: 0.75rem;
     --sidebar-background: #ffffff;
-    --sidebar-foreground: #3c3c3c;
-    --sidebar-primary: #a5ed6e;
-    --sidebar-primary-foreground: #111111;
+    --sidebar-foreground: #202522;
+    --sidebar-primary: #245c48;
+    --sidebar-primary-foreground: #ffffff;
     --sidebar-accent: #f2f1ec;
-    --sidebar-accent-foreground: #3c3c3c;
+    --sidebar-accent-foreground: #202522;
     --sidebar-border: #e7e5e0;
-    --sidebar-ring: #1cb0f6;
+    --sidebar-ring: #245c48;
 }
 
 .dark {
-    --background: #0f1d24;
-    --foreground: #f1f7fb;
-    --card: #17282f;
-    --card-foreground: #f1f7fb;
-    --popover: #17282f;
-    --popover-foreground: #f1f7fb;
-    --primary: #a5ed6e;
-    --primary-foreground: #111111;
-    --primary-shadow: #6aa83a;
-    --brand: #a5ed6e;
-    --data: #6aa83a;
-    --sky: #1cb0f6;
-    --sky-foreground: #111111;
-    --sky-shadow: #1584b8;
+    /* deep green is too dark to read here: a lighter green holds fills and lime becomes the text green */
+    --background: #141815;
+    --foreground: #f2f4f1;
+    --card: #1c211e;
+    --card-foreground: #f2f4f1;
+    --popover: #1c211e;
+    --popover-foreground: #f2f4f1;
+    --primary: #2f6f57;
+    --primary-foreground: #ffffff;
+    --brand: #d9f36a;
+    --data: #d9f36a;
+    --highlight: #d9f36a;
+    --highlight-foreground: #202522;
     --link: #5cc8fa;
-    --secondary: #20363f;
-    --secondary-foreground: #f1f7fb;
-    --muted: #2a414b;
-    --muted-foreground: #a3b6bf;
-    --accent: #20363f;
-    --accent-foreground: #f1f7fb;
+    --secondary: #252b27;
+    --secondary-foreground: #f2f4f1;
+    --muted: #2e3530;
+    --muted-foreground: #a4ada7;
+    --accent: #252b27;
+    --accent-foreground: #f2f4f1;
     --destructive: #ff6b6b;
     --destructive-foreground: #111111;
-    --border: #2c4652;
-    --input: #2c4652;
-    --ring: #1cb0f6;
-    --chart-1: #a5ed6e;
-    --chart-2: #1cb0f6;
-    --chart-3: #ffc800;
-    --chart-4: #ce82ff;
-    --chart-5: #ff9600;
-    --sidebar-background: #132229;
-    --sidebar-foreground: #f1f7fb;
-    --sidebar-primary: #a5ed6e;
-    --sidebar-primary-foreground: #111111;
-    --sidebar-accent: #20363f;
-    --sidebar-accent-foreground: #f1f7fb;
-    --sidebar-border: #2c4652;
-    --sidebar-ring: #1cb0f6;
+    --border: #333b36;
+    --input: #333b36;
+    --ring: #d9f36a;
+    --chart-1: #d9f36a;
+    --chart-2: #6fb596;
+    --chart-3: #a9c24f;
+    --chart-4: #a4ada7;
+    --chart-5: #5c645f;
+    --sidebar-background: #171c19;
+    --sidebar-foreground: #f2f4f1;
+    --sidebar-primary: #2f6f57;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #252b27;
+    --sidebar-accent-foreground: #f2f4f1;
+    --sidebar-border: #333b36;
+    --sidebar-ring: #d9f36a;
 }
 
 @layer base {
@@ -179,25 +175,26 @@
     }
 
     body {
-        @apply bg-background text-foreground font-bold;
+        @apply bg-background text-foreground font-medium;
     }
 
     h1,
     h2,
     h3 {
-        @apply font-extrabold tracking-[0.02em];
+        @apply font-extrabold tracking-tight;
+        font-family: var(--font-display);
     }
 
     html {
         accent-color: var(--primary);
-        caret-color: var(--sky);
+        caret-color: var(--primary);
         scrollbar-color: var(--border) transparent;
         text-underline-offset: 0.2em;
     }
 
     ::selection {
-        background-color: var(--primary);
-        color: var(--primary-foreground);
+        background-color: var(--highlight);
+        color: var(--highlight-foreground);
     }
 
     :focus-visible {
@@ -215,9 +212,54 @@
     }
 }
 
-/* raised card: thicker bottom border gives the tactile, pressable look */
+/* sticker look shared by cards and buttons: outline plus a hard offset shadow */
 @utility card-raised {
     border-style: solid;
-    border-width: 2px 2px 4px;
+    border-width: 2px;
     border-radius: 1rem;
+    box-shadow: 4px 4px 0 var(--border);
+}
+
+/* lime marker behind the words that carry a heading */
+@utility marker {
+    background-color: var(--highlight);
+    color: var(--highlight-foreground);
+    padding-inline: 0.15em;
+    border-radius: 0.2em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+/* printing a cv: hide the whole app and show only the cv sheet, full page */
+@media print {
+    body {
+        background: #fff;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #cv-document,
+    #cv-document * {
+        visibility: visible;
+    }
+
+    #cv-document {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        width: 100%;
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .no-print {
+        display: none;
+    }
+
+    @page {
+        margin: 1.5cm;
+    }
 }

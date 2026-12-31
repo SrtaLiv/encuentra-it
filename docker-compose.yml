@@ -4,10 +4,10 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        VITE_APP_NAME: ${APP_NAME:-Encuentra IT}
+        VITE_APP_NAME: ${APP_NAME:-Arrancá}
     restart: unless-stopped
     environment:
-      APP_NAME: ${APP_NAME:-Encuentra IT}
+      APP_NAME: ${APP_NAME:-Arrancá}
       APP_ENV: production
       APP_KEY: ${APP_KEY:?Set APP_KEY in Dokploy}
       APP_DEBUG: "false"
@@ -29,9 +29,11 @@ services:
       CACHE_STORE: database
       QUEUE_CONNECTION: database
       FILESYSTEM_DISK: local
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?Set GOOGLE_CLIENT_ID in Dokploy}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:?Set GOOGLE_CLIENT_SECRET in Dokploy}
       MAIL_MAILER: ${MAIL_MAILER:-log}
       MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-hello@example.com}
-      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Encuentra IT}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Arrancá}
     volumes:
       - app_storage:/var/www/html/storage
     expose:

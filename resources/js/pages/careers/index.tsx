@@ -3,9 +3,11 @@ import { CareerCard } from '@/components/career-card';
 import { FilterChip } from '@/components/filter-chip';
 import { RandomButton } from '@/components/random-button';
 import { SearchInput } from '@/components/search-input';
+import { Button } from '@/components/ui/button';
 import PublicLayout from '@/layouts/public-layout';
 import { type Area, type CareerSummary, type CodingLevel, type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
+import { Columns3 } from 'lucide-react';
 
 interface Filters {
     area?: string;
@@ -33,7 +35,13 @@ export default function CareersIndex({ careers, areas, filters }: CareersIndexPr
                     <div>
                         <h1 className="text-3xl font-bold tracking-tight">Carreras en tecnología</h1>
                         <p className="text-muted-foreground mt-2">Conocé qué hace cada profesional, si necesita programar y cómo empezar.</p>
-                        <div className="mt-4">
+                        <div className="mt-4 flex flex-wrap gap-3">
+                            <Button asChild>
+                                <Link href={route('careers.compare')}>
+                                    <Columns3 />
+                                    Comparar carreras
+                                </Link>
+                            </Button>
                             <RandomButton type="carrera">Carrera al azar</RandomButton>
                         </div>
                     </div>
